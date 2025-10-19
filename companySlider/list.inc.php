@@ -7,14 +7,14 @@
 
 <ul class="col-md-12 carList">
 
-	<li class="list-item">
-		<div class="title">
+	<li class="list-item" style="font-weight:600">
+		<div >
 			<?php echo i18n_r('companySlider/LANG_Name'); ?>
 		</div>
-		<div class="shortcode">
+		<div >
 			<?php echo i18n_r('companySlider/LANG_Shortcode'); ?>
 		</div>
-		<div class="list-btn" style="text-align:center;">
+		<div style="text-align:center;">
 			<?php echo i18n_r('companySlider/LANG_Edit'); ?>
 		</div>
 	</li>
@@ -26,12 +26,12 @@
 		echo '
 			<li class="list-item">
 				<div class="title">
-					<b>' . $name . '</b>
+					' . $name . '
 				</div>
 
 				<div class="shortcode">
-					<b>' . i18n_r('companySlider/LANG_ckEditor') . ':</b> <code style="text-align:center; color:green;">[% company=' . $name . ' %] </code><br> 
-					<b>' . i18n_r('companySlider/LANG_Template') . '</b> <code style="text-align:center; color:blue;">&#60;?php showCompanySlider("' . $name . '");?&#62; </code>
+					' . i18n_r('companySlider/LANG_ckEditor') . ': <code class="cke">[% company=' . $name . ' %] </code><br> 
+					' . i18n_r('companySlider/LANG_Template') . ': <code class="tpl">&#60;?php showCompanySlider("' . $name . '");?&#62; </code>
 				</div>
 
 				<div class="list-btn" style="text-align:center;">
