@@ -108,20 +108,27 @@ function runCompanyShortcode($matches)
 
 	$sponsor = '';
 
-	$sponsor .= "<div class='" . $name . "' style='width:98%;margin:0 auto;'>";
+	$sponsor .= "
+	<div class='" . $name . "' style='width:98%; margin:0 auto;'>";
 
 	foreach ($js['logos'] as $value) {
-		$sponsor .= '<div><img src="' . $value . '" style="display:block;margin:0 auto;width:' . $js['settings'][0]['width'] . ';height:' . $js['settings'][1]['height'] . ';object-fit:' . $js['settings'][2]['logofit'] . '"/></div>';
+		$sponsor .= '
+		<div>
+			<img src="' . $value . '" style="display:block; margin:0 auto; width:' . $js['settings'][0]['width'] . ';height:' . $js['settings'][1]['height'] . ';object-fit:' . $js['settings'][2]['logofit'] . '"/>
+		</div>';
 	}
 
-	$sponsor .= "</div>";
+	$sponsor .= "
+	</div>
+	";
 
-	$sponsor .= '<script src="' . $SITEURL . 'plugins/companySlider/js/jquery-3.6.4.min.js"></script>';
-	$sponsor .= '<script src="' . $SITEURL . 'plugins/companySlider/js/slick.min.js"></script>';
+	$sponsor .= '
+	<script src="' . $SITEURL . 'plugins/companySlider/js/jquery-3.6.4.min.js"></script>
+	';
+	$sponsor .= '<script src="' . $SITEURL . 'plugins/companySlider/js/slick.min.js"></script>
+	';
 
-	$sponsor .=  "
-	   
-		<script>
+	$sponsor .=  "<script>
 			$('." . $name . "').slick({
 				slidesToShow: " . $js['settings'][3]['slidetoshow'] . ",
 				slidesToScroll: " . $js['settings'][4]['slidestoscroll'] . ",
