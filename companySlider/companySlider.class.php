@@ -90,45 +90,53 @@ class CompanySlider
 		$file = file_get_contents(GSDATAOTHERPATH . 'companySlider/' . $name . '.json');
 		$js = json_decode($file, true);
 
-		echo "<div class='" . $name . " ' style='width:90%;margin:0 auto; '>";
+		echo "
+		<div class='" . $name . " ' style='width:98%; margin:0 auto; '>";
 
 		foreach ($js['logos'] as $value) {
-			echo '<div><img src="' . $value . '" style="display:block;margin:0 auto;width:' . $js['settings'][0]['width'] . ';height:' . $js['settings'][1]['height'] . ';object-fit:' . $js['settings'][2]['logofit'] . '"/></div>';
+			echo '
+			<div>
+				<img src="' . $value . '" style="display: block; margin:0 auto; width:' . $js['settings'][0]['width'] . '; height:' . $js['settings'][1]['height'] . '; object-fit:' . $js['settings'][2]['logofit'] . '"/>
+			</div>';
 		}
 
-		echo "</div>";
-
-		echo '<script src="' . $SITEURL . 'plugins/companySlider/js/jquery-3.6.4.min.js"></script>';
-		echo '<script src="' . $SITEURL . 'plugins/companySlider/js/slick.min.js"></script>';
-
 		echo "
-			<script>
-				$('." . $name . "').slick({
-					slidesToShow: " . $js['settings'][3]['slidetoshow'] . ",
-					slidesToScroll: " . $js['settings'][4]['slidestoscroll'] . ",
-					autoplay: " . $js['settings'][5]['autoplay'] . ",
-					autoplaySpeed: " . $js['settings'][6]['autoplayspeed'] . ",
-					dots:" . $js['settings'][7]['dots'] . ",
-					fade:" . $js['settings'][8]['fade'] . ",
-					arrows:" . $js['settings'][9]['arrows'] . ",
-					infinite: true,
-					adaptiveHeight:true,
+		</div>
+		";
 
-					responsive: [
-						{
-							breakpoint: 480,
-							settings: {
-								slidesToShow: 1,
-								slidesToScroll: 1,
-								fade:true,
-								dots:false,
-								arrows:true,
-								infinite: true,
-							}
+		echo '
+		<script src="' . $SITEURL . 'plugins/companySlider/js/jquery-3.6.4.min.js"></script>
+		';
+		echo '<script src="' . $SITEURL . 'plugins/companySlider/js/slick.min.js"></script>
+		';
+
+		echo "<script>
+			$('." . $name . "').slick({
+				slidesToShow: " . $js['settings'][3]['slidetoshow'] . ",
+				slidesToScroll: " . $js['settings'][4]['slidestoscroll'] . ",
+				autoplay: " . $js['settings'][5]['autoplay'] . ",
+				autoplaySpeed: " . $js['settings'][6]['autoplayspeed'] . ",
+				dots:" . $js['settings'][7]['dots'] . ",
+				fade:" . $js['settings'][8]['fade'] . ",
+				arrows:" . $js['settings'][9]['arrows'] . ",
+				infinite: true,
+				adaptiveHeight:true,
+
+				responsive: [
+					{
+						breakpoint: 480,
+						settings: {
+							slidesToShow: 1,
+							slidesToScroll: 1,
+							fade:true,
+							dots:false,
+							arrows:true,
+							infinite: true,
 						}
-					]
-				});
-			</script>
+					}
+				]
+			});
+		</script>
 			";
 	}
 
